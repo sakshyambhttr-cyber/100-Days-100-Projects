@@ -6,3 +6,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | --- | --- | --- |
 | 01 | [String Case & Wrap Toolkit](./01-string-toolkit) | Case conversions (snake/camel) and word-boundary wrapping |
 | 02 | [MinStack & Two-Stack Queue](./02-stack-queue) | O(1) minimum-tracking stack and amortized O(1) two-stack queue |
+| 03 | [Moving Window Statistics](./03-sliding-window-stats) | O(1) sliding window mean and monotonic-deque window max |
