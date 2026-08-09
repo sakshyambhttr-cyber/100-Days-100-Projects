@@ -9,3 +9,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 03 | [Moving Window Statistics](./03-sliding-window-stats) | O(1) sliding window mean and monotonic-deque window max |
 | 04 | [BFS & Cycle Detection](./04-graph-traversal) | Unweighted shortest path via BFS and directed cycle detection |
 | 05 | [Field Validation Helpers](./05-validator) | Composable input validators for ports, emails, and bounds |
+| 06 | [Retry Budget Tracker](./06-retry-budget) | Prevent retry storms using bounded retry-to-request ratios |
