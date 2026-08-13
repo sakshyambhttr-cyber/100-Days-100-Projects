@@ -10,3 +10,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 04 | [BFS & Cycle Detection](./04-graph-traversal) | Unweighted shortest path via BFS and directed cycle detection |
 | 05 | [Field Validation Helpers](./05-validator) | Composable input validators for ports, emails, and bounds |
 | 06 | [Retry Budget Tracker](./06-retry-budget) | Prevent retry storms using bounded retry-to-request ratios |
+| 07 | [Summary Histogram](./07-histogram) | Nearest-rank percentile and summary statistics calculator |
