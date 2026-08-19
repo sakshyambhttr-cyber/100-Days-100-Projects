@@ -12,3 +12,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 06 | [Retry Budget Tracker](./06-retry-budget) | Prevent retry storms using bounded retry-to-request ratios |
 | 07 | [Summary Histogram](./07-histogram) | Nearest-rank percentile and summary statistics calculator |
 | 08 | [Glob Pattern Matcher](./08-path-matcher) | Recursive glob matcher supporting `*`, `?`, and `**` |
+| 09 | [Stream Chunk Batcher](./09-chunked-batcher) | Lazy fixed-size batch generator over arbitrary iterables |
