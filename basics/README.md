@@ -13,3 +13,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 07 | [Summary Histogram](./07-histogram) | Nearest-rank percentile and summary statistics calculator |
 | 08 | [Glob Pattern Matcher](./08-path-matcher) | Recursive glob matcher supporting `*`, `?`, and `**` |
 | 09 | [Stream Chunk Batcher](./09-chunked-batcher) | Lazy fixed-size batch generator over arbitrary iterables |
+| 10 | [N-ary Tree Traversals](./10-tree-walker) | Pre-order, post-order, and level-order N-ary tree walkers |
