@@ -15,3 +15,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 09 | [Stream Chunk Batcher](./09-chunked-batcher) | Lazy fixed-size batch generator over arbitrary iterables |
 | 10 | [N-ary Tree Traversals](./10-tree-walker) | Pre-order, post-order, and level-order N-ary tree walkers |
 | 11 | [Fixed-Window Counter](./11-rate-window) | Lightweight fixed-window request quota counter |
+| 12 | [Inverted Text Index](./12-text-search) | In-memory inverted index for multi-term AND document search |
