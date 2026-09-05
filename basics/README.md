@@ -16,3 +16,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 10 | [N-ary Tree Traversals](./10-tree-walker) | Pre-order, post-order, and level-order N-ary tree walkers |
 | 11 | [Fixed-Window Counter](./11-rate-window) | Lightweight fixed-window request quota counter |
 | 12 | [Inverted Text Index](./12-text-search) | In-memory inverted index for multi-term AND document search |
+| 13 | [Schedule Slot Checker](./13-time-range) | Detect overlapping bookings and compute free gaps |
