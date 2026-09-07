@@ -17,3 +17,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 11 | [Fixed-Window Counter](./11-rate-window) | Lightweight fixed-window request quota counter |
 | 12 | [Inverted Text Index](./12-text-search) | In-memory inverted index for multi-term AND document search |
 | 13 | [Schedule Slot Checker](./13-time-range) | Detect overlapping bookings and compute free gaps |
+| 14 | [Key-Value Flag Parser](./14-cli-args) | Parse `--flag` booleans, `--key=val` options, and positionals |
