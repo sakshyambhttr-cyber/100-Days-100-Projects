@@ -18,3 +18,4 @@ Foundational data structures, graph helpers, and Python utilities.
 | 12 | [Inverted Text Index](./12-text-search) | In-memory inverted index for multi-term AND document search |
 | 13 | [Schedule Slot Checker](./13-time-range) | Detect overlapping bookings and compute free gaps |
 | 14 | [Key-Value Flag Parser](./14-cli-args) | Parse `--flag` booleans, `--key=val` options, and positionals |
+| 15 | [Recursive Dict Deep Merge](./15-deep-merge) | Non-mutating recursive dictionary merge for config overrides |
