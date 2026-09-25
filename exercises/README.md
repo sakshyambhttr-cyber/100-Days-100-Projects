@@ -7,3 +7,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 01 | [Binary Search Toolkit](./01-binary-search) | Lower/upper bound and rotated sorted array search |
 | 02 | [Disjoint Set (Union-Find)](./02-union-find) | Path compression and union-by-rank connected components |
 | 03 | [Binary Min-Heap](./03-min-heap) | Array-backed min-heap priority queue from scratch |
+| 04 | [Circular Ring Buffer](./04-ring-buffer) | Fixed-capacity ring buffer with optional overwrite mode |
