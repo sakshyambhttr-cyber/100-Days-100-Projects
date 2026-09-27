@@ -8,3 +8,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 02 | [Disjoint Set (Union-Find)](./02-union-find) | Path compression and union-by-rank connected components |
 | 03 | [Binary Min-Heap](./03-min-heap) | Array-backed min-heap priority queue from scratch |
 | 04 | [Circular Ring Buffer](./04-ring-buffer) | Fixed-capacity ring buffer with optional overwrite mode |
+| 05 | [Dijkstra Shortest Path](./05-dijkstra) | Weighted directed graph shortest paths with route reconstruction |
