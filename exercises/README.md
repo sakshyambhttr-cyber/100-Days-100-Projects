@@ -9,3 +9,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 03 | [Binary Min-Heap](./03-min-heap) | Array-backed min-heap priority queue from scratch |
 | 04 | [Circular Ring Buffer](./04-ring-buffer) | Fixed-capacity ring buffer with optional overwrite mode |
 | 05 | [Dijkstra Shortest Path](./05-dijkstra) | Weighted directed graph shortest paths with route reconstruction |
+| 06 | [Interval Algebra](./06-merge-intervals) | Merge overlapping ranges and compute pairwise intersections |
