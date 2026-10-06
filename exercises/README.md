@@ -11,3 +11,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 05 | [Dijkstra Shortest Path](./05-dijkstra) | Weighted directed graph shortest paths with route reconstruction |
 | 06 | [Interval Algebra](./06-merge-intervals) | Merge overlapping ranges and compute pairwise intersections |
 | 07 | [Nested Dict Flattener](./07-json-flattener) | Flatten nested dicts into dotted keys and reconstruct them |
+| 08 | [CSV Group Aggregator](./08-csv-aggregator) | Group-by sum/count/average aggregator for CSV text streams |
