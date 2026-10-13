@@ -13,3 +13,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 07 | [Nested Dict Flattener](./07-json-flattener) | Flatten nested dicts into dotted keys and reconstruct them |
 | 08 | [CSV Group Aggregator](./08-csv-aggregator) | Group-by sum/count/average aggregator for CSV text streams |
 | 09 | [Markdown TOC Builder](./09-markdown-toc) | Extract headings outside code fences and generate anchor links |
+| 10 | [Unicode Slugify](./10-slugify) | ASCII transliteration and bounded URL slug formatter |
