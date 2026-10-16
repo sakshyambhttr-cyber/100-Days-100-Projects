@@ -14,3 +14,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 08 | [CSV Group Aggregator](./08-csv-aggregator) | Group-by sum/count/average aggregator for CSV text streams |
 | 09 | [Markdown TOC Builder](./09-markdown-toc) | Extract headings outside code fences and generate anchor links |
 | 10 | [Unicode Slugify](./10-slugify) | ASCII transliteration and bounded URL slug formatter |
+| 11 | [Pagination Metadata](./11-pagination) | Slice items and compute page/navigation metadata |
