@@ -16,3 +16,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 10 | [Unicode Slugify](./10-slugify) | ASCII transliteration and bounded URL slug formatter |
 | 11 | [Pagination Metadata](./11-pagination) | Slice items and compute page/navigation metadata |
 | 12 | [Matrix Operations](./12-matrix-ops) | Transpose, 90-degree clockwise rotation, and spiral order |
+| 13 | [Arithmetic Expression Evaluator](./13-expression-eval) | Shunting-yard parser and RPN calculator with parentheses |
