@@ -18,3 +18,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 12 | [Matrix Operations](./12-matrix-ops) | Transpose, 90-degree clockwise rotation, and spiral order |
 | 13 | [Arithmetic Expression Evaluator](./13-expression-eval) | Shunting-yard parser and RPN calculator with parentheses |
 | 14 | [Bounded Memoize Decorator](./14-memoize) | Function memoization with FIFO bound and kwarg normalization |
+| 15 | [Transitive Dependency Resolver](./15-dependency-graph) | Compute transitive dependencies and reverse impact sets |
