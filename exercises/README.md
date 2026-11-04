@@ -20,3 +20,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 14 | [Bounded Memoize Decorator](./14-memoize) | Function memoization with FIFO bound and kwarg normalization |
 | 15 | [Transitive Dependency Resolver](./15-dependency-graph) | Compute transitive dependencies and reverse impact sets |
 | 16 | [Streaming Checksum Verifier](./16-checksum-verify) | Chunked SHA-256 digest calculation and manifest comparison |
+| 17 | [Structured Log Parser](./17-log-parser) | Parse logfmt key=value records with quoted values |
