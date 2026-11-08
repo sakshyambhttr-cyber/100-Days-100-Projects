@@ -21,3 +21,4 @@ Algorithms, data structures, and utility snippets in dependency-free Python.
 | 15 | [Transitive Dependency Resolver](./15-dependency-graph) | Compute transitive dependencies and reverse impact sets |
 | 16 | [Streaming Checksum Verifier](./16-checksum-verify) | Chunked SHA-256 digest calculation and manifest comparison |
 | 17 | [Structured Log Parser](./17-log-parser) | Parse logfmt key=value records with quoted values |
+| 18 | [Dotenv File Parser](./18-env-loader) | Parse .env files with comments, quotes, and export prefix |
