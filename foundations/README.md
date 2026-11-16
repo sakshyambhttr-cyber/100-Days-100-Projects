@@ -5,3 +5,4 @@ Core computer science and backend engineering building blocks in dependency-free
 | # | Module | Summary |
 | --- | --- | --- |
 | 01 | [LRU Cache](./01-lru-cache) | O(1) Least Recently Used cache backed by OrderedDict |
+| 02 | [Trie Autocomplete](./02-trie-autocomplete) | Prefix tree with frequency-weighted autocomplete suggestions |
