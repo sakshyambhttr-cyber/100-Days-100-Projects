@@ -8,3 +8,4 @@ Core computer science and backend engineering building blocks in dependency-free
 | 02 | [Trie Autocomplete](./02-trie-autocomplete) | Prefix tree with frequency-weighted autocomplete suggestions |
 | 03 | [Retry Backoff](./03-retry-backoff) | Exponential backoff with full jitter and injectable sleeper |
 | 04 | [Circuit Breaker](./04-circuit-breaker) | Closed/Open/Half-Open fault tolerance state machine |
+| 05 | [Consistent Hashing](./05-consistent-hashing) | Virtual-node hash ring for balanced key partitioning |
