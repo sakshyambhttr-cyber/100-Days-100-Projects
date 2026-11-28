@@ -12,3 +12,4 @@ Core computer science and backend engineering building blocks in dependency-free
 | 06 | [Bloom Filter](./06-bloom-filter) | Probabilistic set membership filter via double hashing |
 | 07 | [Cron Expression Matcher](./07-cron-parser) | 5-field cron parser and timestamp matcher |
 | 08 | [SemVer Parser](./08-semver-parser) | Semantic Versioning 2.0 parser and precedence comparator |
+| 09 | [Config Parser](./09-ini-config-parser) | Typed INI/dotenv style configuration reader |
