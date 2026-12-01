@@ -14,3 +14,4 @@ Core computer science and backend engineering building blocks in dependency-free
 | 08 | [SemVer Parser](./08-semver-parser) | Semantic Versioning 2.0 parser and precedence comparator |
 | 09 | [Config Parser](./09-ini-config-parser) | Typed INI/dotenv style configuration reader |
 | 10 | [TTL Key-Value Store](./10-ttl-store) | In-memory store with per-key expiration and purge |
+| 11 | [DAG Topological Scheduler](./11-dag-scheduler) | Kahn topological sort with cycle detection for task pipelines |
