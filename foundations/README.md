@@ -17,3 +17,4 @@ Core computer science and backend engineering building blocks in dependency-free
 | 11 | [DAG Topological Scheduler](./11-dag-scheduler) | Kahn topological sort with cycle detection for task pipelines |
 | 12 | [Sliding Window Log Limiter](./12-sliding-window-log) | Per-client sliding window log rate limiter |
 | 13 | [URL Query Builder](./13-url-query-builder) | Immutable URL builder and query-string normalizer |
+| 14 | [Unified Text Diff](./14-diff-myers) | Line-level unified diff and summary stats helper |
