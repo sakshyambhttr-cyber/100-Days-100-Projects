@@ -10,3 +10,4 @@ A collection of focused, tested software engineering mini-projects and utilities
 ## Archives
 - **Foundations Archive (Nov–Dec 2026)**: Core backend and CS building blocks — [Browse Foundations (01–15)](./foundations/README.md)
 - **Core Exercises Archive (Sep–Nov 2026)**: Algorithms, data structures, and utility snippets — [Browse Exercises (01–18)](./exercises/README.md)
+- **Core Basics Archive (Jul–Sep 2026)**: Foundational data structures, graph helpers, and utilities — [Browse Basics (01–15)](./basics/README.md)
