@@ -7,5 +7,6 @@ A collection of focused, tested software engineering mini-projects and utilities
 | --- | --- | --- | --- |
 | 001 | [Token-Bucket Rate Limiter](./day-001-rate-limiter) | Python | Configurable token-bucket rate limiter with injectable clock and unit tests |
 
-## Foundations Archive
-Core computer science and backend engineering modules (with unit tests): [Browse Foundations (01–15)](./foundations/README.md).
+## Archives
+- **Foundations Archive (Nov–Dec 2026)**: Core backend and CS building blocks — [Browse Foundations (01–15)](./foundations/README.md)
+- **Core Exercises Archive (Sep–Nov 2026)**: Algorithms, data structures, and utility snippets — [Browse Exercises (01–18)](./exercises/README.md)
