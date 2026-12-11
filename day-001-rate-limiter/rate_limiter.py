@@ -1,4 +1,4 @@
-"""Token-bucket rate limiter implementation."""
+"""Token-bucket rate limiter with injectable clock."""
 
 from __future__ import annotations
 
@@ -7,8 +7,6 @@ from typing import Callable
 
 
 class TokenBucket:
-    """Thread-safe-friendly token bucket rate limiter with injectable clock."""
-
     def __init__(
         self,
         capacity: float,
@@ -30,7 +28,6 @@ class TokenBucket:
         self._last_refill = now
 
     def allow(self, cost: float = 1.0) -> bool:
-        """Consume `cost` tokens if available and return True, else False."""
         if cost <= 0:
             raise ValueError("cost must be positive")
         self._refill()
@@ -41,6 +38,5 @@ class TokenBucket:
 
     @property
     def available_tokens(self) -> float:
-        """Current token count after applying elapsed refill."""
         self._refill()
         return self._tokens
