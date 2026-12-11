@@ -6,6 +6,7 @@ A collection of focused, tested software engineering mini-projects and utilities
 | Day | Project | Stack | Summary |
 | --- | --- | --- | --- |
 | 001 | [Token-Bucket Rate Limiter](./day-001-rate-limiter) | Python | Configurable token-bucket rate limiter with injectable clock and unit tests |
+| 002 | [Idempotency Key Store](./day-002-idempotency-store) | Python | Thread-safe idempotency store with request fingerprinting, in-flight locks, and TTL |
 
 ## Archives
 - **Foundations Archive (Nov–Dec 2026)**: Core backend and CS building blocks — [Browse Foundations (01–15)](./foundations/README.md)
