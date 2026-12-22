@@ -10,6 +10,7 @@ A collection of focused, tested software engineering mini-projects and utilities
 | 003 | [Singleflight Request Coalescing](./day-003-singleflight) | Python | Thread-safe request coalescing group for deduplicating concurrent work by key |
 | 004 | [Smooth Weighted Round-Robin Balancer](./day-004-weighted-balancer) | Python | Smooth weighted round-robin load balancer with passive health tracking and cooldown recovery |
 | 005 | [Write-Ahead Log](./day-005-write-ahead-log) | Python | Append-only CRC32-framed write-ahead log with torn-tail recovery and compaction |
+| 006 | [Merkle Tree](./day-006-merkle-tree) | Python | Domain-separated SHA-256 Merkle tree with inclusion proof generation and verification |
 
 ## Archives
 - **Foundations Archive (Nov–Dec 2026)**: Core backend and CS building blocks — [Browse Foundations (01–15)](./foundations/README.md)
