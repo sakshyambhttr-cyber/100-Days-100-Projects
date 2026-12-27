@@ -4,11 +4,23 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Any, Iterable, Mapping
 
 _LEAF_PREFIX = b"\x00"
 _NODE_PREFIX = b"\x01"
 _EMPTY_ROOT = hashlib.sha256(b"").digest()
+
+
+def _parse_digest_hex(value: Any, field_name: str) -> bytes:
+    if not isinstance(value, str):
+        raise ValueError(f"{field_name} must be a hex string")
+    try:
+        digest = bytes.fromhex(value)
+    except ValueError as exc:
+        raise ValueError(f"{field_name} must be valid hex") from exc
+    if len(digest) != 32:
+        raise ValueError(f"{field_name} must decode to 32 bytes")
+    return digest
 
 
 def hash_leaf(data: bytes) -> bytes:
@@ -26,6 +38,21 @@ class ProofStep:
     sibling_hash: bytes
     is_left: bool
 
+    def to_dict(self) -> dict[str, Any]:
+        return {"sibling_hash": self.sibling_hash.hex(), "is_left": self.is_left}
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> ProofStep:
+        if not isinstance(data, Mapping):
+            raise ValueError("proof step must be a mapping")
+        is_left = data.get("is_left")
+        if not isinstance(is_left, bool):
+            raise ValueError("is_left must be a bool")
+        return cls(
+            sibling_hash=_parse_digest_hex(data.get("sibling_hash"), "sibling_hash"),
+            is_left=is_left,
+        )
+
 
 @dataclass(frozen=True)
 class MerkleProof:
@@ -33,6 +60,31 @@ class MerkleProof:
     leaf_hash: bytes
     root_hash: bytes
     steps: tuple[ProofStep, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "leaf_index": self.leaf_index,
+            "leaf_hash": self.leaf_hash.hex(),
+            "root_hash": self.root_hash.hex(),
+            "steps": [step.to_dict() for step in self.steps],
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> MerkleProof:
+        if not isinstance(data, Mapping):
+            raise ValueError("proof must be a mapping")
+        leaf_index = data.get("leaf_index")
+        if isinstance(leaf_index, bool) or not isinstance(leaf_index, int) or leaf_index < 0:
+            raise ValueError("leaf_index must be a non-negative integer")
+        raw_steps = data.get("steps")
+        if not isinstance(raw_steps, list):
+            raise ValueError("steps must be a list")
+        return cls(
+            leaf_index=leaf_index,
+            leaf_hash=_parse_digest_hex(data.get("leaf_hash"), "leaf_hash"),
+            root_hash=_parse_digest_hex(data.get("root_hash"), "root_hash"),
+            steps=tuple(ProofStep.from_dict(step) for step in raw_steps),
+        )
 
 
 class MerkleTree:
