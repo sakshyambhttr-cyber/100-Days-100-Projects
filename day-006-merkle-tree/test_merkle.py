@@ -90,6 +90,30 @@ class MerkleTreeTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             hash_leaf("not-bytes")  # type: ignore[arg-type]
 
+    def test_proof_serialization_round_trip(self) -> None:
+        tree = MerkleTree([b"a", b"b", b"c", b"d", b"e"])
+        proof = tree.proof(2)
+        payload = proof.to_dict()
+        restored = MerkleProof.from_dict(payload)
+        self.assertEqual(restored, proof)
+        self.assertTrue(MerkleTree.verify_proof(b"c", restored))
+
+    def test_proof_from_dict_validation(self) -> None:
+        tree = MerkleTree([b"a", b"b"])
+        valid = tree.proof(0).to_dict()
+
+        bad_cases = [
+            {**valid, "leaf_index": -1},
+            {**valid, "leaf_index": True},
+            {**valid, "leaf_hash": "not-hex"},
+            {**valid, "root_hash": "aa" * 16},
+            {**valid, "steps": "not-a-list"},
+            {**valid, "steps": [{"sibling_hash": "bb" * 32, "is_left": "yes"}]},
+        ]
+        for case in bad_cases:
+            with self.assertRaises(ValueError):
+                MerkleProof.from_dict(case)
+
 
 if __name__ == "__main__":
     unittest.main()
