@@ -119,6 +119,35 @@ class WriteAheadLogTests(unittest.TestCase):
             with self.assertRaises(WALError):
                 wal.replay()
 
+    def test_iter_entries_last_seq_and_size_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            log_path = Path(tmpdir) / "stream.wal"
+
+            with WriteAheadLog(log_path, sync_on_write=False) as wal:
+                self.assertEqual(wal.last_seq, 0)
+                self.assertEqual(wal.size_bytes(), 0)
+
+                wal.append(b"one")
+                wal.append(b"two")
+                wal.append(b"three")
+
+                self.assertEqual(wal.last_seq, 3)
+                self.assertEqual(wal.size_bytes(), log_path.stat().st_size)
+
+                streamed = list(wal.iter_entries(from_seq=2))
+                self.assertEqual(
+                    streamed,
+                    [
+                        LogEntry(seq=2, payload=b"two"),
+                        LogEntry(seq=3, payload=b"three"),
+                    ],
+                )
+                self.assertEqual(wal.append(b"four"), 4)
+
+            wal.close()
+            with self.assertRaises(WALError):
+                list(wal.iter_entries())
+
 
 if __name__ == "__main__":
     unittest.main()
