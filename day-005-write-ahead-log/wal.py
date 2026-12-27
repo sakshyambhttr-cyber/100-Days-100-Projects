@@ -7,6 +7,7 @@ import struct
 import zlib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterator
 
 _HEADER = struct.Struct(">IIQ")  # payload_len, crc32, seq
 
@@ -54,6 +55,18 @@ class WriteAheadLog:
     @property
     def next_seq(self) -> int:
         return self._next_seq
+
+    @property
+    def last_seq(self) -> int:
+        return self._next_seq - 1
+
+    def size_bytes(self) -> int:
+        self._ensure_open()
+        pos = self._file.tell()
+        self._file.seek(0, os.SEEK_END)
+        size = self._file.tell()
+        self._file.seek(pos)
+        return size
 
     def _ensure_open(self) -> None:
         if self._closed:
@@ -125,6 +138,33 @@ class WriteAheadLog:
 
         self._next_seq += 1
         return seq
+
+    def iter_entries(self, from_seq: int = 1) -> Iterator[LogEntry]:
+        self._ensure_open()
+        self._file.seek(0)
+        offset = 0
+        try:
+            while True:
+                header_bytes = self._file.read(_HEADER.size)
+                if not header_bytes:
+                    break
+                if len(header_bytes) < _HEADER.size:
+                    raise CorruptedRecordError(f"Truncated record header at offset {offset}")
+
+                length, expected_crc, seq = _HEADER.unpack(header_bytes)
+                payload = self._file.read(length)
+                if len(payload) < length:
+                    raise CorruptedRecordError(f"Truncated record payload at offset {offset}")
+
+                if self._compute_crc(seq, payload) != expected_crc:
+                    raise CorruptedRecordError(f"CRC mismatch at offset {offset} (seq={seq})")
+
+                if seq >= from_seq:
+                    yield LogEntry(seq=seq, payload=payload)
+                offset += _HEADER.size + length
+        finally:
+            if not self._closed:
+                self._file.seek(0, os.SEEK_END)
 
     def replay(self, from_seq: int = 1) -> list[LogEntry]:
         self._ensure_open()
