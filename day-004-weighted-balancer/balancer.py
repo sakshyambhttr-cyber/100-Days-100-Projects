@@ -98,6 +98,11 @@ class WeightedBalancer:
             selected.current_weight -= total_weight
             return selected.name
 
+    def next_n(self, count: int) -> list[str]:
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            raise ValueError("count must be a non-negative integer")
+        return [self.next_backend() for _ in range(count)]
+
     def record_success(self, name: str) -> None:
         with self._lock:
             backend = self._get_backend(name)
@@ -131,6 +136,15 @@ class WeightedBalancer:
 
     def mark_healthy(self, name: str) -> None:
         self.record_success(name)
+
+    def reset_health(self, name: str | None = None) -> None:
+        with self._lock:
+            targets = [self._get_backend(name)] if name is not None else list(self._backends.values())
+            for backend in targets:
+                backend.healthy = True
+                backend.consecutive_failures = 0
+                backend.unhealthy_until = None
+                backend.current_weight = 0
 
     def backends(self) -> list[str]:
         with self._lock:
