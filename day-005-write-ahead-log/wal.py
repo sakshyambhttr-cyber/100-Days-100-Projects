@@ -167,32 +167,7 @@ class WriteAheadLog:
                 self._file.seek(0, os.SEEK_END)
 
     def replay(self, from_seq: int = 1) -> list[LogEntry]:
-        self._ensure_open()
-        entries: list[LogEntry] = []
-        self._file.seek(0)
-        offset = 0
-
-        while True:
-            header_bytes = self._file.read(_HEADER.size)
-            if not header_bytes:
-                break
-            if len(header_bytes) < _HEADER.size:
-                raise CorruptedRecordError(f"Truncated record header at offset {offset}")
-
-            length, expected_crc, seq = _HEADER.unpack(header_bytes)
-            payload = self._file.read(length)
-            if len(payload) < length:
-                raise CorruptedRecordError(f"Truncated record payload at offset {offset}")
-
-            if self._compute_crc(seq, payload) != expected_crc:
-                raise CorruptedRecordError(f"CRC mismatch at offset {offset} (seq={seq})")
-
-            if seq >= from_seq:
-                entries.append(LogEntry(seq=seq, payload=payload))
-            offset += _HEADER.size + length
-
-        self._file.seek(0, os.SEEK_END)
-        return entries
+        return list(self.iter_entries(from_seq=from_seq))
 
     def compact(self, up_to_seq: int) -> int:
         self._ensure_open()
