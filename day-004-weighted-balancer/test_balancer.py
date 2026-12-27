@@ -146,6 +146,31 @@ class WeightedBalancerTests(unittest.TestCase):
         self.assertEqual(results.count("n2"), 100)
         self.assertEqual(results.count("n3"), 50)
 
+    def test_next_n_and_reset_health(self) -> None:
+        balancer = WeightedBalancer({"a": 5, "b": 1, "c": 1}, failure_threshold=1)
+        self.assertEqual(balancer.next_n(0), [])
+        self.assertEqual(balancer.next_n(7), ["a", "a", "b", "a", "c", "a", "a"])
+
+        with self.assertRaises(ValueError):
+            balancer.next_n(-1)
+
+        balancer.record_failure("a")
+        balancer.record_failure("b")
+        self.assertEqual(balancer.healthy_backends(), ["c"])
+
+        balancer.reset_health("a")
+        self.assertEqual(balancer.healthy_backends(), ["a", "c"])
+
+        balancer.reset_health()
+        self.assertEqual(balancer.healthy_backends(), ["a", "b", "c"])
+        for status in balancer.snapshot():
+            self.assertTrue(status.healthy)
+            self.assertEqual(status.consecutive_failures, 0)
+            self.assertEqual(status.current_weight, 0)
+
+        with self.assertRaises(KeyError):
+            balancer.reset_health("missing")
+
 
 if __name__ == "__main__":
     unittest.main()
