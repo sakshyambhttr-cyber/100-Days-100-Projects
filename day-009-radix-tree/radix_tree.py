@@ -52,6 +52,10 @@ class RadixTree(Generic[T]):
     def __setitem__(self, key: str, value: T) -> None:
         self.insert(key, value)
 
+    def __delitem__(self, key: str) -> None:
+        if not self.delete(key):
+            raise KeyError(key)
+
     def insert(self, key: str, value: T) -> bool:
         if not isinstance(key, str):
             raise TypeError(f"key must be str, got {type(key).__name__}")
@@ -114,6 +118,102 @@ class RadixTree(Generic[T]):
         if node is None or not node.has_value:
             return default
         return node.value  # type: ignore[return-value]
+
+    def delete(self, key: str) -> bool:
+        if not isinstance(key, str):
+            raise TypeError(f"key must be str, got {type(key).__name__}")
+
+        if key == "":
+            if not self._root.has_value:
+                return False
+            self._root.has_value = False
+            self._root.value = None
+            self._size -= 1
+            return True
+
+        node = self._root
+        rest = key
+        path: list[tuple[_Node[T], str, str, _Node[T]]] = []
+        while rest:
+            first = rest[0]
+            entry = node.children.get(first)
+            if entry is None:
+                return False
+            edge, child = entry
+            if not rest.startswith(edge):
+                return False
+            path.append((node, first, edge, child))
+            rest = rest[len(edge):]
+            node = child
+
+        if not node.has_value:
+            return False
+
+        node.has_value = False
+        node.value = None
+        self._size -= 1
+
+        # Compact dangling or single-child branch nodes back into compressed edges.
+        for parent, first, edge, child in reversed(path):
+            if not child.has_value and not child.children:
+                del parent.children[first]
+            elif not child.has_value and len(child.children) == 1:
+                sub_edge, grandchild = next(iter(child.children.values()))
+                parent.children[first] = (edge + sub_edge, grandchild)
+            else:
+                break
+
+        return True
+
+    def longest_prefix(self, key: str) -> tuple[str, T] | None:
+        if not isinstance(key, str):
+            raise TypeError(f"key must be str, got {type(key).__name__}")
+
+        best: tuple[str, T] | None = None
+        if self._root.has_value:
+            best = ("", self._root.value)  # type: ignore[assignment]
+
+        node = self._root
+        rest = key
+        matched_len = 0
+        while rest:
+            entry = node.children.get(rest[0])
+            if entry is None:
+                break
+            edge, child = entry
+            if not rest.startswith(edge):
+                break
+            matched_len += len(edge)
+            rest = rest[len(edge):]
+            node = child
+            if node.has_value:
+                best = (key[:matched_len], node.value)  # type: ignore[assignment]
+        return best
+
+    def prefix_items(self, prefix: str) -> list[tuple[str, T]]:
+        if not isinstance(prefix, str):
+            raise TypeError(f"prefix must be str, got {type(prefix).__name__}")
+
+        node = self._root
+        rest = prefix
+        acc_prefix = ""
+        while rest:
+            entry = node.children.get(rest[0])
+            if entry is None:
+                return []
+            edge, child = entry
+            if edge.startswith(rest):
+                acc_prefix += edge
+                node = child
+                break
+            if rest.startswith(edge):
+                acc_prefix += edge
+                rest = rest[len(edge):]
+                node = child
+                continue
+            return []
+
+        return list(self._collect(node, acc_prefix))
 
     def items(self) -> Iterator[tuple[str, T]]:
         yield from self._collect(self._root, "")
