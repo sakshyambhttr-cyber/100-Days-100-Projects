@@ -13,6 +13,7 @@ A collection of focused, tested software engineering mini-projects and utilities
 | 006 | [Merkle Tree](./day-006-merkle-tree) | Python | Domain-separated SHA-256 Merkle tree with inclusion proof generation and verification |
 | 007 | [Cuckoo Filter](./day-007-cuckoo-filter) | Python | Probabilistic Cuckoo filter with deletion, alternate-bucket XOR indexing, and kick rollback |
 | 008 | [HyperLogLog](./day-008-hyperloglog) | Python | 64-bit HyperLogLog cardinality estimator with linear counting, sketch merging, and binary serialization |
+| 009 | [Compact Radix Tree](./day-009-radix-tree) | Python | Path-compressed radix tree with longest-prefix matching, sorted prefix scans, and node compaction |
 
 ## Archives
 - **Foundations Archive (Nov–Dec 2026)**: Core backend and CS building blocks — [Browse Foundations (01–15)](./foundations/README.md)
